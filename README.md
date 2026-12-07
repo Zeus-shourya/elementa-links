@@ -36,3 +36,8 @@ It also renders `docs/cards.html?general` into `Elementa_General_QR.pdf`: the ge
 ## Files
 `docs/index.html` page · `docs/css/links.css` · `docs/js/links.js` (table detection, menu vs order card, ticks + thank-you) ·
 `docs/cards.html` print sheet · `docs/img/` photos from the Elementa website (resized).
+
+## All links sheet
+`py -P tools/make_links_sheet.py` -> `Elementa_All_Links.pdf`: every Elementa link with its own QR code, in 4 groups
+(general QR / guest links / 12 table QRs / staff & owner). No passwords printed. Every code was decoded and matched to
+its printed link on 2026-12-07.
