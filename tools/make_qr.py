@@ -2,8 +2,9 @@
 
   py -P tools/make_qr.py           -> docs/data/tables.json, docs/qr/links.svg/.png (plain QR, no table)
                                       and docs/qr/table-N.svg/.png (links page for table N, opens that table's menu)
-  py -P tools/make_qr.py --print   -> also Elementa_Scan_QR_Cards.pdf (A4: 1 poster + 4 table cards per page)
-                                      and cards/*.png, rendered from docs/cards.html with Playwright
+  py -P tools/make_qr.py --print   -> also Elementa_Scan_QR_Cards.pdf (A4: 1 poster + 4 table cards per page),
+                                      Elementa_General_QR.pdf (general QR only, for anywhere: poster + 4 small
+                                      cards, no table numbers; cards.html?general) and cards/*.png, via Playwright
 
 Tables and their secret keys are read from the ordering app (../elementa-order/docs/js/core.js), so both stay in step.
 """
@@ -63,7 +64,7 @@ def print_cards(tb):
         b = p.chromium.launch(channel="chrome")
         pg = b.new_page(viewport={"width": 1240, "height": 1754}, device_scale_factor=2)
         pg.goto(url, wait_until="networkidle")
-        pg.wait_for_function("document.querySelectorAll('.tcard').length > 0")
+        pg.wait_for_function("document.body.dataset.ready === '1'")
         pg.evaluate("document.fonts.ready")
         pg.wait_for_timeout(800)
         pdf = ROOT / "Elementa_Scan_QR_Cards.pdf"
@@ -71,9 +72,18 @@ def print_cards(tb):
         pg.query_selector(".poster").screenshot(path=str(out / "Scan-Poster.png"))
         for el in pg.query_selector_all(".tcard"):
             el.screenshot(path=str(out / f"Scan-Table-{el.get_attribute('data-t')}.png"))
+        # general QR only (no tables): poster + small cards
+        pg.goto(url + "?general", wait_until="networkidle")
+        pg.wait_for_function("document.body.dataset.ready === '1'")
+        pg.evaluate("document.fonts.ready")
+        pg.wait_for_timeout(800)
+        gen = ROOT / "Elementa_General_QR.pdf"
+        pg.pdf(path=str(gen), format="A4", print_background=True, margin={"top": "0", "right": "0", "bottom": "0", "left": "0"})
+        pg.query_selector(".gcard").screenshot(path=str(out / "General-Card.png"))
+        pg.query_selector(".poster").screenshot(path=str(out / "General-Poster.png"))
         b.close()
     srv.shutdown()
-    print(f"cards -> {pdf} and {out}")
+    print(f"cards -> {pdf}, {gen} and {out}")
 
 
 if __name__ == "__main__":

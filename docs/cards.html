@@ -68,6 +68,11 @@
   .tcard .acts { margin-top: auto; gap: 1.5mm; }
   .tcard .act i { width: 8.2mm; height: 8.2mm; font-size: 4.2mm; }
   .tcard .act b { font-size: 2.55mm; }
+
+  /* general small cards: same general QR, no table number (counters, rooms, tables, anywhere) */
+  .gcard .line { font-size: 3.1mm; color: #5b5047; margin: -1.5mm 0 3.5mm; }
+  .gcard .tagl { font-family: var(--serif); font-style: italic; font-size: 4.6mm; color: var(--gold-ink); margin-top: 3.5mm; }
+  .gcard .url { font-size: 2.5mm; letter-spacing: .08em; color: var(--muted); font-weight: 600; margin-top: 1.2mm; }
 </style>
 </head>
 <body>
@@ -102,10 +107,24 @@
     <div class="qrbox"><img src="qr/table-${t.id}.svg" alt="QR code for ${t.name}"></div>
     <div class="tno">${t.name}</div><div class="area">${t.area}</div>
     ${acts(['Order', 'Review', 'Follow', 'Book'])}</div>`;
-  fetch('data/tables.json', { cache: 'no-cache' }).then(r => r.json()).then(list => {
+  const gcard = `<div class="card tcard gcard">
+    <img class="logo" src="img/elementa-logo.png" alt="Elementa Farms">
+    <div class="kick">Murthal Road · Sonipat</div>
+    <h2>Scan <em>me</em></h2>
+    <p class="line">Everything Elementa, in one scan</p>
+    <div class="qrbox"><img src="qr/links.svg" alt="QR code: links.elementafarms.com"></div>
+    <div class="tagl">Stay · Dine · Celebrate</div><div class="url">links.elementafarms.com</div>
+    ${acts(['Menu', 'Review', 'Follow', 'Book'])}</div>`;
+  // cards.html?general -> only the general QR (poster + 4 small cards), nothing about tables
+  if (new URLSearchParams(location.search).has('general')) {
+    document.querySelector('.hint').textContent = 'General QR for anywhere: page 1 is the A4 poster, page 2 has 4 small cards (A6) with the same code. It shows the menu, Google review, Instagram and booking; it cannot place orders. Print on A4, no margins, cut along the dashed lines.';
+    document.getElementById('out').innerHTML = poster + `<section class="sheet"><div class="grid4">${gcard.repeat(4)}</div></section>`;
+    document.body.dataset.ready = '1';
+  } else fetch('data/tables.json', { cache: 'no-cache' }).then(r => r.json()).then(list => {
     let html = poster;
     for (let i = 0; i < list.length; i += 4) html += `<section class="sheet"><div class="grid4">${list.slice(i, i + 4).map(tcard).join('')}</div></section>`;
     document.getElementById('out').innerHTML = html;
+    document.body.dataset.ready = '1';
   });
 </script>
 </body>

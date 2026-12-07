@@ -30,6 +30,9 @@ Also Call / WhatsApp +91 91387 40110 and Google Maps directions.
 `Elementa_Scan_QR_Cards.pdf` (page 1: A4 "Scan me" poster; then 4 table cards per A4) and `cards/*.png`.
 Re-run it whenever tables change in the ordering app.
 
+It also renders `docs/cards.html?general` into `Elementa_General_QR.pdf`: the general QR only, for anywhere (A4 poster +
+4 small A6 cards with the same code), with no table numbers and no ordering wording; `cards/General-*.png`.
+
 ## Files
 `docs/index.html` page · `docs/css/links.css` · `docs/js/links.js` (table detection, menu vs order card, ticks + thank-you) ·
 `docs/cards.html` print sheet · `docs/img/` photos from the Elementa website (resized).
