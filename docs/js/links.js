@@ -1,26 +1,27 @@
 /* Elementa Farms links page.
-   A table QR opens  links.elementafarms.com/?t=5&k=<key>  -> "Order food" goes straight to that table's menu.
-   The plain QR (no table) shows a short "order from your table" sheet instead, so table keys never leave the tables. */
+   General QR (links.elementafarms.com, placed anywhere)   -> first card "See our menu": the view-only menu, no ordering.
+   Table QR   (links.elementafarms.com/?t=5&k=<key>)        -> first card "Order food": straight to that table's ordering menu.
+   Table keys only ever come from the table's own QR, so ordering is possible only when sitting at a table. */
 (() => {
   const ORDER = 'https://order.elementafarms.com/';
+  const MENU = ORDER + 'menu.html';
   const $ = s => document.querySelector(s);
-  const order = $('#o-order'), sub = $('#order-sub'), chip = $('#table-chip');
-  const sheet = $('#sheet'), toast = $('#toast');
-  let table = null;
+  const order = $('#o-order'), title = $('#order-title'), sub = $('#order-sub'), chip = $('#table-chip');
+  const toast = $('#toast');
 
   function setTable(tb) {
-    table = tb;
     order.href = `${ORDER}?t=${tb.id}&k=${tb.key}`;
     order.classList.add('primary');
-    sub.textContent = `Table ${tb.id}${tb.area ? ' · ' + tb.area : ''}: the menu opens on your phone`;
+    title.textContent = 'Order food';
+    sub.textContent = `Table ${tb.id}${tb.area ? ' · ' + tb.area : ''}: order right from your phone`;
     chip.innerHTML = `You're at <b>Table ${tb.id}</b>`;
     chip.hidden = false;
   }
-  function clearTable() {
-    table = null;
-    order.href = 'https://elementafarms.com/dining/#menu';
+  function menuOnly() {
+    order.href = MENU;
     order.classList.remove('primary');
-    sub.textContent = 'Browse our menu and order right from your table';
+    title.textContent = 'See our menu';
+    sub.textContent = 'Every dish, with photos and prices';
     chip.hidden = true;
   }
 
@@ -30,16 +31,9 @@
     setTable({ id: +t, key: k, area: '' });                       // right away; confirmed below
     fetch('data/tables.json', { cache: 'no-cache' })
       .then(r => r.json())
-      .then(list => { const tb = list.find(x => x.id === +t && x.key === k); tb ? setTable(tb) : clearTable(); })
+      .then(list => { const tb = list.find(x => x.id === +t && x.key === k); tb ? setTable(tb) : menuOnly(); })
       .catch(() => { /* offline: keep the link, the ordering app checks the key itself */ });
   }
-
-  /* order without a table -> explain, never guess a table */
-  let lastFocus = null;
-  function openSheet() { lastFocus = document.activeElement; sheet.hidden = false; $('.sheet-x').focus(); }
-  function closeSheet() { sheet.hidden = true; if (lastFocus) lastFocus.focus(); }
-  sheet.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSheet(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
 
   /* remember what was tapped (tick on the card) and say thanks when they come back */
   const KEY = 'el-done';
@@ -47,8 +41,7 @@
   const paint = () => document.querySelectorAll('.opt').forEach(a => a.classList.toggle('done', done.has(a.dataset.k)));
   paint();
   let away = false;
-  document.querySelectorAll('.opt').forEach(a => a.addEventListener('click', e => {
-    if (a === order && !table) { e.preventDefault(); openSheet(); return; }
+  document.querySelectorAll('.opt').forEach(a => a.addEventListener('click', () => {
     done.add(a.dataset.k);
     try { sessionStorage.setItem(KEY, JSON.stringify([...done])); } catch (err) { /* private mode */ }
     away = true;

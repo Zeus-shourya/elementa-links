@@ -1,6 +1,13 @@
 # Elementa Farms · links page
 
-One page, one scan, four choices: **Order food**, **Rate us on Google**, **Follow on Instagram**, **Book with us**.
+One page, one scan, four choices: **See our menu / Order food**, **Rate us on Google**, **Follow on Instagram**, **Book with us**.
+
+Two kinds of QR code open it:
+- **General QR** (`https://links.elementafarms.com/`, poster for reception, walls, Instagram bio; can be placed anywhere):
+  the first card is **See our menu**, the view-only menu at `https://order.elementafarms.com/menu.html` (photos, prices,
+  search, veg filter, live sold-out; nothing can be ordered).
+- **Table QR** (`?t=N&k=KEY`, one per table, 12 tables): the first card becomes **Order food** and opens that table's
+  ordering menu. These replaced the old table QR codes that pointed straight at the ordering app (2026-12-07).
 Built by Navera Marketing in the Elementa website's look (cream / gold / leaf, Bodoni Moda + Jost).
 
 Live: https://links.elementafarms.com/ (repo Zeus-shourya/elementa-links, GitHub Pages from main:/docs, custom domain
@@ -10,7 +17,7 @@ via docs/CNAME, Cloudflare DNS CNAME `links` -> zeus-shourya.github.io, DNS only
 ## Links
 | Option | Goes to |
 |---|---|
-| Order food | table QR: `https://order.elementafarms.com/?t=N&k=KEY` (that table's menu); plain QR: a sheet asking the guest to scan the QR on their table (+ menu link) |
+| See our menu / Order food | general QR: `https://order.elementafarms.com/menu.html` (view only); table QR: `https://order.elementafarms.com/?t=N&k=KEY` (that table's ordering menu) |
 | Rate us on Google | `https://search.google.com/local/writereview?placeid=ChIJb-w7JFqxDTkRboRWhQrH7JY` (opens "Write a review" for the "Elementa farms" listing, Murthal Rd) |
 | Follow on Instagram | `https://www.instagram.com/elementafarms/` |
 | Book with us | `https://elementafarms.com/book/` |
@@ -24,5 +31,5 @@ Also Call / WhatsApp +91 91387 40110 and Google Maps directions.
 Re-run it whenever tables change in the ordering app.
 
 ## Files
-`docs/index.html` page · `docs/css/links.css` · `docs/js/links.js` (table detection, order sheet, ticks + thank-you) ·
+`docs/index.html` page · `docs/css/links.css` · `docs/js/links.js` (table detection, menu vs order card, ticks + thank-you) ·
 `docs/cards.html` print sheet · `docs/img/` photos from the Elementa website (resized).

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Elementa Farms · Order, review, follow, book</title>
-<meta name="description" content="Elementa Farms, Murthal Road, Sonipat: order food from your table, rate us on Google, follow us on Instagram, and book rooms, dining and celebrations.">
+<title>Elementa Farms · Menu, review, follow, book</title>
+<meta name="description" content="Elementa Farms, Murthal Road, Sonipat: see our menu, rate us on Google, follow us on Instagram, and book rooms, dining and celebrations.">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#FFFCF7">
 <link rel="canonical" href="https://links.elementafarms.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Elementa Farms">
-<meta property="og:description" content="Order food, rate us on Google, follow us on Instagram, and book your stay or celebration.">
+<meta property="og:description" content="See our menu, rate us on Google, follow us on Instagram, and book your stay or celebration.">
 <meta property="og:url" content="https://links.elementafarms.com/">
 <meta property="og:image" content="https://links.elementafarms.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="css/links.css?v=2">
+<link rel="stylesheet" href="css/links.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -32,7 +32,6 @@
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 10.5 10 4.5 19.5 4.5c0 9.5-6 15-15 15Zm0 0 9-9"/></symbol>
 </svg>
 
@@ -61,9 +60,9 @@
   <p class="lead">What would you like to do today?</p>
 
   <nav class="opts" aria-label="Choose what to do">
-    <a class="opt o-order" id="o-order" href="https://elementafarms.com/dining/#menu" data-k="order" style="--i:0">
+    <a class="opt o-order" id="o-order" href="https://order.elementafarms.com/menu.html" data-k="order" style="--i:0">
       <span class="thumb"><img src="img/t-food.jpg" alt="" width="320" height="320"><i class="badge"><svg><use href="#i-dish"/></svg></i></span>
-      <span class="txt"><b>Order food</b><small id="order-sub">Browse our menu and order right from your table</small></span>
+      <span class="txt"><b id="order-title">See our menu</b><small id="order-sub">Every dish, with photos and prices</small></span>
       <span class="go"><svg><use href="#i-arrow"/></svg></span>
       <span class="done-tag"><svg><use href="#i-check"/></svg></span>
     </a>
@@ -99,19 +98,8 @@
   </footer>
 </main>
 
-<div class="sheet" id="sheet" hidden>
-  <div class="sheet-bg" data-close></div>
-  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-h">
-    <button class="sheet-x" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
-    <span class="sheet-ic"><svg><use href="#i-dish"/></svg></span>
-    <h2 id="sheet-h">Order from your table</h2>
-    <p>Every table at Elementa has its own QR code. Scan it and our full menu opens on your phone. Your order goes straight to the kitchen.</p>
-    <a class="btn gold" href="https://elementafarms.com/dining/#menu">See our menu <svg><use href="#i-arrow"/></svg></a>
-    <a class="btn line" href="tel:+919138740110"><svg><use href="#i-phone"/></svg> Call us</a>
-  </div>
-</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/links.js?v=1"></script>
+<script src="js/links.js?v=2"></script>
 </body>
 </html>
