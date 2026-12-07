@@ -1,3 +1,4 @@
 cards/
 *.pdf
 __pycache__/
+!docs/print/*.pdf

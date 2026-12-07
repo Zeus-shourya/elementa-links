@@ -8,7 +8,7 @@
 
 Tables and their secret keys are read from the ordering app (../elementa-order/docs/js/core.js), so both stay in step.
 """
-import json, re, sys, threading, functools
+import json, re, sys, threading, functools, shutil
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 import segno
@@ -83,7 +83,12 @@ def print_cards(tb):
         pg.query_selector(".poster").screenshot(path=str(out / "General-Poster.png"))
         b.close()
     srv.shutdown()
-    print(f"cards -> {pdf}, {gen} and {out}")
+    # download copies on the live site: links.elementafarms.com/print/...
+    dl = DOCS / "print"
+    dl.mkdir(exist_ok=True)
+    shutil.copyfile(pdf, dl / "Elementa_Table_QR_Cards.pdf")
+    shutil.copyfile(gen, dl / "Elementa_General_QR.pdf")
+    print(f"cards -> {pdf}, {gen} and {out}; download copies in {dl}")
 
 
 if __name__ == "__main__":
